@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arulkumar T — Digital Marketing Executive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0D1017;
+    --panel: #151A23;
+    --panel-2: #1B212C;
+    --line: #262E3B;
+    --text: #EDEFF3;
+    --muted: #93A0B2;
+    --accent: #00E6A8;
+    --accent-dim: #00E6A822;
+    --accent-2: #6C8CFF;
+    --warn: #FFB020;
+    --radius: 14px;
+    --maxw: 1080px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  /* subtle grid backdrop */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity:0.12;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(13,16,23,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{font-weight:700; font-size:18px; letter-spacing:0.02em;}
+  .logo span{color:var(--accent);}
+  .navlinks{display:flex; gap:28px; font-size:14px; color:var(--muted);}
+  .navlinks a:hover{color:var(--text);}
+  .navlinks{display:none;}
+  @media(min-width:760px){ .navlinks{display:flex;} }
+  .burger{display:flex; flex-direction:column; gap:4px; cursor:pointer; background:none; border:none;}
+  .burger span{width:22px; height:2px; background:var(--text);}
+  @media(min-width:760px){ .burger{display:none;} }
+  .mobile-menu{
+    display:none; flex-direction:column; gap:0; border-top:1px solid var(--line);
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{padding:14px 24px; border-bottom:1px solid var(--line); font-size:14px; color:var(--muted);}
+
+  /* HERO */
+  .hero{position:relative; z-index:1; padding:72px 0 48px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em;
+    color:var(--accent); text-transform:uppercase;
+    border:1px solid var(--accent-dim); background:var(--accent-dim);
+    padding:6px 12px; border-radius:999px; margin-bottom:20px;
+  }
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 var(--accent); animation:pulse 2s infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(0,230,168,0.5);}
+    70%{box-shadow:0 0 0 8px rgba(0,230,168,0);}
+    100%{box-shadow:0 0 0 0 rgba(0,230,168,0);}
+  }
+  .hero h1{font-size:clamp(32px,6vw,56px); font-weight:700; line-height:1.08; letter-spacing:-0.01em;}
+  .hero h1 .accent{color:var(--accent);}
+  .hero p.role{
+    margin-top:14px; font-size:clamp(15px,2.4vw,19px); color:var(--muted); max-width:640px;
+  }
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px;}
+  .btn{
+    padding:12px 22px; border-radius:10px; font-size:14px; font-weight:600;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .15s ease, opacity .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--accent); color:#04140F;}
+  .btn-ghost{border:1px solid var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent);}
+
+  /* STAT TICKER */
+  .ticker{
+    margin-top:44px; display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  }
+  @media(min-width:640px){ .ticker{grid-template-columns:repeat(4,1fr);} }
+  .stat{background:var(--panel); padding:20px 18px;}
+  .stat .num{font-family:'IBM Plex Mono', monospace; font-size:26px; font-weight:600; color:var(--accent);}
+  .stat .label{margin-top:6px; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em;}
+
+  /* SECTIONS */
+  section{position:relative; z-index:1; padding:64px 0; border-top:1px solid var(--line);}
+  .section-head{margin-bottom:32px;}
+  .section-head .tag{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em;}
+  .section-head h2{font-size:clamp(24px,3.6vw,34px); margin-top:8px;}
+
+  /* ABOUT */
+  .about-grid{display:grid; gap:32px;}
+  @media(min-width:800px){ .about-grid{grid-template-columns:1.4fr 1fr;} }
+  .about-text p{color:var(--muted); font-size:15.5px; margin-bottom:14px;}
+  .about-text strong{color:var(--text);}
+  .quicklist{display:flex; flex-direction:column; gap:14px;}
+  .quickitem{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+    display:flex; justify-content:space-between; gap:10px; font-size:13.5px;
+  }
+  .quickitem .k{color:var(--muted);}
+  .quickitem .v{color:var(--text); font-weight:500; text-align:right;}
+
+  /* SKILLS */
+  .skills-grid{display:grid; gap:16px; grid-template-columns:1fr;}
+  @media(min-width:640px){ .skills-grid{grid-template-columns:repeat(2,1fr);} }
+  .skill-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px;
+    transition:border-color .2s ease;
+  }
+  .skill-card:hover{border-color:var(--accent);}
+  .skill-card h3{font-size:16px; margin-bottom:10px; display:flex; align-items:center; gap:10px;}
+  .skill-card h3 .ico{width:8px; height:8px; background:var(--accent); border-radius:2px; transform:rotate(45deg);}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-size:12.5px; padding:6px 10px; border-radius:8px; background:var(--panel-2); color:var(--muted);
+    border:1px solid var(--line); font-family:'IBM Plex Mono', monospace;
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline{display:flex; flex-direction:column; gap:0;}
+  .tl-item{
+    position:relative; padding-left:28px; padding-bottom:36px; border-left:1px solid var(--line);
+  }
+  .tl-item:last-child{border-left:1px solid transparent;}
+  .tl-item::before{
+    content:""; position:absolute; left:-5px; top:4px; width:9px; height:9px; border-radius:50%;
+    background:var(--accent); box-shadow:0 0 0 4px var(--bg);
+  }
+  .tl-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:baseline;}
+  .tl-title{font-size:17px; font-weight:600;}
+  .tl-org{color:var(--accent-2); font-size:13.5px; margin-top:2px;}
+  .tl-date{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--muted); white-space:nowrap;}
+  .tl-bullets{margin-top:12px; display:flex; flex-direction:column; gap:8px;}
+  .tl-bullets li{list-style:none; position:relative; padding-left:16px; color:var(--muted); font-size:14.5px;}
+  .tl-bullets li::before{content:"—"; position:absolute; left:0; color:var(--line); }
+  .tl-bullets .metric{color:var(--accent); font-weight:600;}
+
+  /* PROJECTS */
+  .proj-grid{display:grid; gap:18px; grid-template-columns:1fr;}
+  @media(min-width:700px){ .proj-grid{grid-template-columns:repeat(2,1fr);} }
+  .proj-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .proj-card .tag2{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--warn); text-transform:uppercase;}
+  .proj-card h3{font-size:17px;}
+  .proj-card p{color:var(--muted); font-size:14px;}
+  .proj-card .stackrow{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;}
+
+  /* CERTS */
+  .cert-row{display:flex; flex-wrap:wrap; gap:14px;}
+  .cert-badge{
+    display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line);
+    padding:14px 18px; border-radius:12px; font-size:13.5px;
+  }
+  .cert-badge .cico{width:28px; height:28px; border-radius:8px; background:var(--accent-dim); display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:13px; font-weight:700;}
+
+  /* EDUCATION */
+  .edu-list{display:flex; flex-direction:column; gap:14px;}
+  .edu-item{display:flex; justify-content:space-between; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); flex-wrap:wrap;}
+  .edu-item .school{font-weight:600; font-size:14.5px;}
+  .edu-item .deg{color:var(--muted); font-size:13.5px; margin-top:2px;}
+  .edu-item .yr{font-family:'IBM Plex Mono', monospace; color:var(--muted); font-size:13px; white-space:nowrap;}
+
+  /* CONTACT */
+  .contact-box{
+    background:linear-gradient(135deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line); border-radius:20px; padding:44px 28px; text-align:center;
+  }
+  .contact-box h2{font-size:clamp(22px,4vw,32px);}
+  .contact-box p{color:var(--muted); margin-top:10px; max-width:480px; margin-left:auto; margin-right:auto;}
+  .contact-links{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:26px;}
+
+  footer{padding:28px 0; text-align:center; color:var(--muted); font-size:12.5px; border-top:1px solid var(--line);}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .dot{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">ARULKUMAR<span>.</span></div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="burger" id="burgerBtn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> Open to Digital Marketing roles</div>
+    <h1>Arulkumar T —<br>Turning campaigns into <span class="accent">measurable growth.</span></h1>
+    <p class="role">Digital Marketing Executive specializing in email marketing, SEO, and paid ads — 1+ year executing data-driven campaigns that improve deliverability, engagement, and lead generation.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:1312arul@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/1312-arulkumar" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/AKArulkumar" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+
+    <div class="ticker reveal">
+      <div class="stat"><div class="num">95%+</div><div class="label">Inbox Placement</div></div>
+      <div class="stat"><div class="num">+15%</div><div class="label">Delivery Rate Lift</div></div>
+      <div class="stat"><div class="num">500+</div><div class="label">Daily Deployments</div></div>
+      <div class="stat"><div class="num">−30%</div><div class="label">Content Time (AI-assisted)</div></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head reveal">
+      <div class="tag">01 / About</div>
+      <h2>Data-first marketer, engineering mindset</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a Digital Marketing professional with <strong>1+ year of hands-on experience</strong> executing email marketing campaigns, optimizing inbox placement, and driving brand awareness through data-driven strategies.</p>
+        <p>I run <strong>2–3 campaigns daily</strong> using SendGrid, SparkPost, and PowerMTA — improving delivery rate by <strong>15%</strong> and maintaining <strong>95%+ inbox placement</strong> across 500+ daily deployments. Beyond email, I work across SEO, Google Ads, Meta Ads, and analytics, and use AI tools to speed up content production without losing brand consistency.</p>
+        <p>My background in Information Technology gives me an edge most marketers don't have — I'm comfortable with DNS authentication, SQL, and technical troubleshooting, which means I understand the infrastructure behind the campaigns, not just the creative.</p>
+      </div>
+      <div class="quicklist reveal">
+        <div class="quickitem"><span class="k">Location</span><span class="v">Karur, Tamil Nadu, IN</span></div>
+        <div class="quickitem"><span class="k">Email</span><span class="v">1312arul@gmail.com</span></div>
+        <div class="quickitem"><span class="k">Phone</span><span class="v">+91 95979 56764</span></div>
+        <div class="quickitem"><span class="k">Education</span><span class="v">B.Tech, IT</span></div>
+        <div class="quickitem"><span class="k">Certifications</span><span class="v">Google Cloud · Cisco</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head reveal">
+      <div class="tag">02 / Skills</div>
+      <h2>What I work with daily</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3><span class="ico"></span>Email Marketing</h3>
+        <div class="chips">
+          <span class="chip">SendGrid</span><span class="chip">SparkPost</span><span class="chip">PowerMTA</span>
+          <span class="chip">Inbox Placement</span><span class="chip">A/B Testing</span><span class="chip">Segmentation</span>
+          <span class="chip">SPF/DKIM/DMARC</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="ico"></span>SEO</h3>
+        <div class="chips">
+          <span class="chip">On-Page SEO</span><span class="chip">Off-Page SEO</span><span class="chip">Backlinks</span>
+          <span class="chip">Search Console</span><span class="chip">SEMrush</span><span class="chip">Ahrefs</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="ico"></span>Paid Ads</h3>
+        <div class="chips">
+          <span class="chip">Google Ads</span><span class="chip">Meta Ads</span><span class="chip">Campaign Setup</span>
+          <span class="chip">Optimization</span><span class="chip">Lead Gen</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="ico"></span>Analytics & Reporting</h3>
+        <div class="chips">
+          <span class="chip">Google Analytics</span><span class="chip">CTR / Open Rate</span><span class="chip">Excel Dashboards</span>
+          <span class="chip">PowerPoint Reports</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="ico"></span>Content & Tools</h3>
+        <div class="chips">
+          <span class="chip">ChatGPT</span><span class="chip">Claude AI</span><span class="chip">Canva</span>
+          <span class="chip">Klaviyo</span><span class="chip">Email Copywriting</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="ico"></span>Other Tools</h3>
+        <div class="chips">
+          <span class="chip">SQL</span><span class="chip">JIRA</span><span class="chip">Git/GitHub</span>
+          <span class="chip">Shopify CMS</span><span class="chip">Google Sheets</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head reveal">
+      <div class="tag">03 / Experience</div>
+      <h2>Where I've worked</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <div>
+            <div class="tl-title">Associate Software Engineer — Digital Marketing Operations</div>
+            <div class="tl-org">Vintorix Private Limited, Chennai</div>
+          </div>
+          <div class="tl-date">Aug 2025 – Jun 2026</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Planned and executed 2–3 email campaigns daily using SendGrid, SparkPost, and PowerMTA — improving delivery rate by <span class="metric">15%</span> and achieving <span class="metric">95%+</span> inbox placement through A/B testing and segmentation.</li>
+          <li>Optimized email content and landing pages using on-page SEO best practices, improving organic visibility for campaign-linked pages.</li>
+          <li>Set up and monitored Google Ads and Meta Ads campaigns, applying data-driven optimizations to improve lead generation and reach.</li>
+          <li>Tracked campaign KPIs using Google Analytics and Excel dashboards, preparing weekly reports for senior stakeholders.</li>
+          <li>Used AI tools (ChatGPT, Claude AI) to generate email copy and creative — cutting content production time by <span class="metric">30%</span>.</li>
+          <li>Coordinated with content and design teams to deliver on-brand campaign assets across all digital channels.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <div>
+            <div class="tl-title">Software QA Intern</div>
+            <div class="tl-org">InMakes Info Tech</div>
+          </div>
+          <div class="tl-date">3 Months</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Executed 100+ test cases and logged 30+ defects in JIRA; validated backend data via SQL — supporting zero critical post-release issues.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-head">
+          <div>
+            <div class="tl-title">Assembler</div>
+            <div class="tl-org">Ashok Leyland Unit 2, Hosur</div>
+          </div>
+          <div class="tl-date">Nov 2020 – Apr 2021</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Maintained zero-defect output through manual inspection and first-time-right quality frameworks — early grounding in accuracy and consistency under pressure.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head reveal">
+      <div class="tag">04 / Projects</div>
+      <h2>Things I've built</h2>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="tag2">IEEE Published · Team of 6</div>
+        <h3>URBANLITE — Secure Data Transfer using LiFi</h3>
+        <p>Co-authored a research paper on a LiFi-based secure city-data transmission system, performed validation testing, and presented at an international conference.</p>
+        <div class="stackrow"><span class="chip">LiFi</span><span class="chip">Research</span><span class="chip">Testing</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="tag2">Team of 2</div>
+        <h3>Smart Inventory Management System</h3>
+        <p>Built a real-time inventory tracking system with SQL-driven reports, reducing manual stock errors for small-scale operations.</p>
+        <div class="stackrow"><span class="chip">Flask</span><span class="chip">MySQL</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="section-head reveal">
+      <div class="tag">05 / Certifications</div>
+      <h2>Credentials</h2>
+    </div>
+    <div class="cert-row reveal">
+      <div class="cert-badge"><div class="cico">GC</div>Google Cloud Certified — Associate Cloud Engineer (Apr 2024)</div>
+      <div class="cert-badge"><div class="cico">CS</div>Cisco Certified — Junior Cybersecurity Analyst (Jun 2024)</div>
+      <div class="cert-badge"><div class="cico">IoT</div>NPTEL — Internet of Things, Elite (75%)</div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head reveal">
+      <div class="tag">06 / Education</div>
+      <h2>Academic background</h2>
+    </div>
+    <div class="edu-list reveal">
+      <div class="edu-item">
+        <div><div class="school">M.Kumarasamy College of Engineering, Karur</div><div class="deg">B.Tech, Information Technology · CGPA 7.32</div></div>
+        <div class="yr">2022 – 2025</div>
+      </div>
+      <div class="edu-item">
+        <div><div class="school">K.S.R Polytechnic College, Namakkal</div><div class="deg">Diploma, Automobile Engineering · 92%</div></div>
+        <div class="yr">2018 – 2020</div>
+      </div>
+      <div class="edu-item">
+        <div><div class="school">Malar Matric Higher Secondary School, Karur</div><div class="deg">HSC (Class XII), State Board · 55.2%</div></div>
+        <div class="yr">2018</div>
+      </div>
+      <div class="edu-item">
+        <div><div class="school">Dr. M.A.M. Ramasamy Chittyar Govt. High School, Karur</div><div class="deg">SSLC (Class X), State Board · 82.4%</div></div>
+        <div class="yr">2016</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box reveal">
+      <h2>Let's talk about your next campaign.</h2>
+      <p>Open to Digital Marketing, Email Marketing, and Marketing Operations roles. Reach out — I usually reply within a day.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:1312arul@gmail.com">1312arul@gmail.com</a>
+        <a class="btn btn-ghost" href="tel:+919597956764">+91 95979 56764</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/1312-arulkumar" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/AKArulkumar" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="yr"></span> Arulkumar T. Built with intent, not templates.
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const burger = document.getElementById('burgerBtn');
+  const menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
